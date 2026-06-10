@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nawab Shake Point | Premium Shakes & Fast Food Cafe in Kanpur</title>
+  <meta name="description" content="Nawab Shake Point, Kanpur - premium shakes, delicious fast food, and an Instagram-worthy cafe experience." />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #080604;
+      --brown: #26150d;
+      --brown-2: #3b2113;
+      --gold: #d9a23a;
+      --cream: #fff2d5;
+      --orange: #ff7a1a;
+      --muted: #c9b99b;
+      --glass: rgba(255, 242, 213, 0.09);
+      --line: rgba(255, 242, 213, 0.16);
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--black);
+      color: var(--cream);
+      font-family: Inter, system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body.loaded .loader {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.08);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(217, 162, 58, 0.18), transparent 26%),
+        linear-gradient(135deg, #080604 0%, #23130b 100%);
+      transition: opacity 0.65s ease, visibility 0.65s ease, transform 0.65s ease;
+    }
+
+    .loader-mark {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(217, 162, 58, 0.42);
+      border-radius: 50%;
+      box-shadow: 0 0 45px rgba(217, 162, 58, 0.26);
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    .loader-mark::before {
+      content: "";
+      position: absolute;
+      inset: 11px;
+      border-radius: 50%;
+      border: 2px dashed rgba(255, 122, 26, 0.55);
+      animation: spin 5s linear infinite;
+    }
+
+    .loader-mark span {
+      color: var(--gold);
+      font-family: "Playfair Display", serif;
+      font-size: 2.35rem;
+      font-weight: 800;
+    }
+
+    .site-shell {
+      position: relative;
+      isolation: isolate;
+      background:
+        radial-gradient(circle at 10% 8%, rgba(255, 122, 26, 0.16), transparent 27rem),
+        radial-gradient(circle at 90% 18%, rgba(217, 162, 58, 0.14), transparent 25rem),
+        linear-gradient(180deg, #080604 0%, #130c08 48%, #090604 100%);
+    }
+
+    .noise {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+    }
+
+    .nav {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      z-index: 50;
+      width: min(1120px, calc(100% - 28px));
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 12px 14px 12px 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(8, 6, 4, 0.62);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.28);
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .logo-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 50%;
+      color: #170c06;
+      background: linear-gradient(135deg, var(--gold), #ffe49a 45%, var(--orange));
+      font-family: "Playfair Display", serif;
+      box-shadow: 0 0 25px rgba(217, 162, 58, 0.34);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: rgba(255, 242, 213, 0.78);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .nav-links a {
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .nav-cta,
+    .btn {
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 900;
+    }
+
+    .nav-cta {
+      padding: 12px 18px;
+      border-radius: 999px;
+      color: #170c06;
+      background: linear-gradient(135deg, var(--gold), var(--orange));
+      box-shadow: 0 12px 34px rgba(255, 122, 26, 0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .nav-cta:hover,
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 44px rgba(255, 122, 26, 0.34);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: grid;
+      align-items: center;
+      padding: 128px 7vw 80px;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(8, 6, 4, 0.92) 0%, rgba(8, 6, 4, 0.64) 44%, rgba(8, 6, 4, 0.82) 100%),
+        url("https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=1800&q=85") center/cover;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 200px;
+      background: linear-gradient(180deg, transparent, var(--black));
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+      gap: clamp(28px, 6vw, 74px);
+      align-items: center;
+      width: min(1180px, 100%);
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      padding: 9px 13px;
+      border: 1px solid rgba(217, 162, 58, 0.35);
+      border-radius: 999px;
+      color: var(--gold);
+      background: rgba(255, 242, 213, 0.07);
+      backdrop-filter: blur(14px);
+      font-size: 0.82rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+    }
+
+    h1,
+    h2,
+    h3 {
+      letter-spacing: 0;
+      line-height: 1;
+    }
+
+    h1 {
+      max-width: 830px;
+      margin: 22px 0;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(3.5rem, 8vw, 7.6rem);
+      font-weight: 800;
+      text-wrap: balance;
+    }
+
+    .gold-text {
+      color: transparent;
+      background: linear-gradient(135deg, #fff3c7, var(--gold) 50%, var(--orange));
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .hero-copy {
+      max-width: 650px;
+      color: rgba(255, 242, 213, 0.82);
+      font-size: clamp(1.05rem, 1.8vw, 1.32rem);
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 0 24px;
+      border-radius: 999px;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-primary {
+      color: #170c06;
+      background: linear-gradient(135deg, var(--gold), #ffd06b 45%, var(--orange));
+      box-shadow: 0 16px 42px rgba(217, 162, 58, 0.28);
+    }
+
+    .btn-ghost {
+      border: 1px solid rgba(255, 242, 213, 0.26);
+      color: var(--cream);
+      background: rgba(255, 242, 213, 0.08);
+      backdrop-filter: blur(14px);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 34px;
+      max-width: 500px;
+    }
+
+    .badge {
+      position: relative;
+      overflow: hidden;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 242, 213, 0.08);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+
+    .badge::before,
+    .showcase-card::before,
+    .menu-card::before {
+      content: "";
+      position: absolute;
+      inset: -70% auto auto -40%;
+      width: 120px;
+      height: 240%;
+      background: rgba(255, 255, 255, 0.16);
+      transform: rotate(25deg);
+      transition: left 0.7s ease;
+    }
+
+    .badge:hover::before,
+    .showcase-card:hover::before,
+    .menu-card:hover::before {
+      left: 120%;
+    }
+
+    .badge strong {
+      display: block;
+      color: #fff5d7;
+      font-size: 1.25rem;
+    }
+
+    .badge span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 570px;
+    }
+
+    .shake-card {
+      position: absolute;
+      inset: 36px 0 auto auto;
+      width: min(430px, 100%);
+      overflow: hidden;
+      border: 1px solid rgba(255, 242, 213, 0.2);
+      border-radius: 34px;
+      background: linear-gradient(145deg, rgba(255, 242, 213, 0.16), rgba(255, 242, 213, 0.05));
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.48);
+      backdrop-filter: blur(18px);
+      animation: float 5.4s ease-in-out infinite;
+    }
+
+    .shake-card img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+    }
+
+    .shake-card-caption {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      padding: 18px;
+      border: 1px solid rgba(255, 242, 213, 0.18);
+      border-radius: 22px;
+      background: rgba(8, 6, 4, 0.72);
+      backdrop-filter: blur(16px);
+    }
+
+    .shake-card-caption strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      font-size: 1.2rem;
+    }
+
+    .floating-chip {
+      position: absolute;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 16px;
+      border: 1px solid rgba(255, 242, 213, 0.2);
+      border-radius: 999px;
+      background: rgba(8, 6, 4, 0.72);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.32);
+      animation: float 4.6s ease-in-out infinite;
+    }
+
+    .chip-one {
+      top: 88px;
+      left: 0;
+    }
+
+    .chip-two {
+      right: 0;
+      bottom: 92px;
+      animation-delay: -1.5s;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+      opacity: 0.9;
+      animation: drift 8s ease-in-out infinite;
+    }
+
+    .orb-a {
+      width: 88px;
+      height: 88px;
+      left: 22%;
+      bottom: 46px;
+      background: radial-gradient(circle, rgba(255, 122, 26, 0.85), rgba(217, 162, 58, 0.2));
+    }
+
+    .orb-b {
+      width: 52px;
+      height: 52px;
+      right: 8%;
+      top: 16px;
+      background: radial-gradient(circle, rgba(255, 242, 213, 0.8), rgba(217, 162, 58, 0.16));
+      animation-delay: -2.2s;
+    }
+
+    section {
+      position: relative;
+      padding: 96px 7vw;
+    }
+
+    .container {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(280px, 0.6fr);
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 42px;
+    }
+
+    .section-kicker {
+      display: block;
+      margin-bottom: 14px;
+      color: var(--orange);
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.3rem, 5vw, 4.7rem);
+      text-wrap: balance;
+    }
+
+    .section-head p,
+    .about-copy p,
+    .card-copy,
+    .footer p {
+      color: rgba(255, 242, 213, 0.74);
+      line-height: 1.75;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 34px;
+      align-items: stretch;
+    }
+
+    .about-media {
+      min-height: 520px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: url("https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1000&q=85") center/cover;
+      box-shadow: var(--shadow);
+    }
+
+    .about-copy {
+      display: grid;
+      gap: 16px;
+    }
+
+    .feature-tile {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(255, 242, 213, 0.1), rgba(255, 242, 213, 0.045));
+      backdrop-filter: blur(14px);
+      transition: transform 0.28s ease, border-color 0.28s ease, background 0.28s ease;
+    }
+
+    .feature-tile:hover {
+      transform: translateX(8px);
+      border-color: rgba(217, 162, 58, 0.46);
+      background: rgba(217, 162, 58, 0.1);
+    }
+
+    .icon {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border-radius: 15px;
+      color: #160b05;
+      background: linear-gradient(135deg, var(--gold), var(--orange));
+      font-size: 1.3rem;
+      font-weight: 900;
+    }
+
+    .feature-tile h3 {
+      margin-bottom: 7px;
+      font-size: 1.08rem;
+    }
+
+    .menu-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 11px 17px;
+      color: rgba(255, 242, 213, 0.76);
+      background: rgba(255, 242, 213, 0.06);
+      font: inherit;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.24s ease;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      color: #170c06;
+      background: linear-gradient(135deg, var(--gold), var(--orange));
+      border-color: transparent;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .menu-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(255, 242, 213, 0.105), rgba(255, 242, 213, 0.04));
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.22);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-12px);
+      border-color: rgba(217, 162, 58, 0.5);
+      box-shadow: 0 30px 76px rgba(0, 0, 0, 0.36);
+    }
+
+    .menu-card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .menu-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .menu-card-body {
+      padding: 18px;
+    }
+
+    .menu-card h3 {
+      margin-bottom: 8px;
+      font-size: 1.08rem;
+      line-height: 1.15;
+    }
+
+    .price {
+      display: inline-flex;
+      margin-bottom: 10px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      color: #170c06;
+      background: var(--gold);
+      font-weight: 900;
+      font-size: 0.82rem;
+    }
+
+    .card-copy {
+      font-size: 0.88rem;
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr 0.9fr;
+      gap: 20px;
+    }
+
+    .showcase-card {
+      position: relative;
+      min-height: 430px;
+      overflow: hidden;
+      display: flex;
+      align-items: end;
+      padding: 24px;
+      border: 1px solid rgba(255, 242, 213, 0.18);
+      border-radius: 30px;
+      background-position: center;
+      background-size: cover;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .showcase-card:hover {
+      transform: translateY(-10px) scale(1.01);
+      filter: saturate(1.12);
+    }
+
+    .showcase-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 78% 22%, rgba(255, 122, 26, 0.3), transparent 22%),
+        linear-gradient(180deg, rgba(8, 6, 4, 0.08), rgba(8, 6, 4, 0.88));
+    }
+
+    .showcase-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .showcase-card.large {
+      min-height: 520px;
+    }
+
+    .pill {
+      display: inline-flex;
+      margin-bottom: 14px;
+      padding: 8px 11px;
+      border: 1px solid rgba(255, 242, 213, 0.26);
+      border-radius: 999px;
+      color: var(--gold);
+      background: rgba(8, 6, 4, 0.58);
+      backdrop-filter: blur(12px);
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      animation: glow 1.8s ease-in-out infinite alternate;
+    }
+
+    .showcase-card h3 {
+      max-width: 430px;
+      font-size: clamp(1.75rem, 3vw, 3.1rem);
+    }
+
+    .gallery-grid,
+    .insta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .gallery-item,
+    .insta-post {
+      position: relative;
+      overflow: hidden;
+      min-height: 265px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--brown);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.24);
+    }
+
+    .gallery-item.tall {
+      grid-row: span 2;
+      min-height: 548px;
+    }
+
+    .gallery-item img,
+    .insta-post img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease, filter 0.55s ease;
+    }
+
+    .gallery-item:hover img,
+    .insta-post:hover img {
+      transform: scale(1.1);
+      filter: brightness(0.72) saturate(1.2);
+    }
+
+    .gallery-label {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(8, 6, 4, 0.68);
+      backdrop-filter: blur(10px);
+      font-weight: 900;
+      font-size: 0.82rem;
+    }
+
+    .reviews {
+      overflow: hidden;
+    }
+
+    .review-track {
+      display: flex;
+      gap: 18px;
+      width: max-content;
+      animation: marquee 22s linear infinite;
+    }
+
+    .review-track:hover {
+      animation-play-state: paused;
+    }
+
+    .review-card {
+      width: min(390px, 84vw);
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(255, 242, 213, 0.11), rgba(255, 242, 213, 0.045));
+      box-shadow: var(--shadow);
+    }
+
+    .stars {
+      margin-bottom: 15px;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+    }
+
+    .review-card p {
+      color: #fff3d5;
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.55;
+    }
+
+    .review-card span {
+      display: block;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .insta-panel {
+      display: grid;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .social-proof {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 122, 26, 0.18), transparent 34%),
+        linear-gradient(145deg, rgba(255, 242, 213, 0.12), rgba(255, 242, 213, 0.045));
+      box-shadow: var(--shadow);
+    }
+
+    .handle {
+      color: var(--gold);
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .proof-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .proof-row div {
+      padding: 16px 10px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      text-align: center;
+      background: rgba(8, 6, 4, 0.35);
+    }
+
+    .proof-row strong {
+      display: block;
+      color: var(--gold);
+      font-size: 1.35rem;
+    }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 24px;
+    }
+
+    .location-card {
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: linear-gradient(145deg, rgba(255, 242, 213, 0.12), rgba(255, 242, 213, 0.045));
+      box-shadow: var(--shadow);
+    }
+
+    .location-card h3 {
+      margin: 14px 0 12px;
+      font-size: 2rem;
+    }
+
+    .action-stack {
+      display: grid;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .map {
+      min-height: 430px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: var(--brown);
+      box-shadow: var(--shadow);
+    }
+
+    .map iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 430px;
+      border: 0;
+      filter: saturate(0.85) contrast(1.08);
+    }
+
+    .footer {
+      padding: 46px 7vw 96px;
+      border-top: 1px solid var(--line);
+      background: #070503;
+    }
+
+    .footer-inner {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .socials a {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: rgba(255, 242, 213, 0.8);
+      background: rgba(255, 242, 213, 0.06);
+      font-weight: 900;
+      transition: all 0.24s ease;
+    }
+
+    .socials a:hover {
+      color: #170c06;
+      background: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .floating-actions {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 80;
+      display: grid;
+      gap: 12px;
+    }
+
+    .float-btn {
+      display: grid;
+      width: 56px;
+      height: 56px;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.35);
+      transition: transform 0.24s ease;
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+
+    .float-btn:hover {
+      transform: translateY(-4px) scale(1.05);
+    }
+
+    .whatsapp {
+      background: #25d366;
+    }
+
+    .call {
+      background: linear-gradient(135deg, var(--gold), var(--orange));
+      color: #170c06;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes pulse {
+      50% {
+        transform: scale(1.04);
+      }
+    }
+
+    @keyframes float {
+      50% {
+        transform: translateY(-18px);
+      }
+    }
+
+    @keyframes drift {
+      50% {
+        transform: translate(18px, -16px) scale(1.08);
+      }
+    }
+
+    @keyframes glow {
+      from {
+        box-shadow: 0 0 12px rgba(217, 162, 58, 0.12);
+      }
+      to {
+        box-shadow: 0 0 28px rgba(255, 122, 26, 0.32);
+      }
+    }
+
+    @keyframes marquee {
+      to {
+        transform: translateX(calc(-50% - 9px));
+      }
+    }
+
+    @media (max-width: 1040px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-grid,
+      .about-grid,
+      .insta-panel,
+      .location-grid,
+      .section-head {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        min-height: 520px;
+      }
+
+      .shake-card {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+      }
+
+      .shake-card {
+        animation-name: floatCentered;
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .showcase-grid,
+      .gallery-grid,
+      .insta-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .showcase-card.large {
+        grid-column: 1 / -1;
+      }
+
+      @keyframes floatCentered {
+        0%, 100% {
+          transform: translateX(-50%) translateY(0);
+        }
+        50% {
+          transform: translateX(-50%) translateY(-18px);
+        }
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav {
+        top: 10px;
+        width: calc(100% - 18px);
+        padding: 10px;
+      }
+
+      .logo span:last-child {
+        display: none;
+      }
+
+      .nav-cta {
+        padding: 11px 14px;
+        font-size: 0.86rem;
+      }
+
+      .hero {
+        padding: 116px 18px 62px;
+      }
+
+      h1 {
+        font-size: clamp(3.05rem, 18vw, 4.5rem);
+      }
+
+      section {
+        padding: 76px 18px;
+      }
+
+      .hero-stats,
+      .proof-row,
+      .menu-grid,
+      .showcase-grid,
+      .gallery-grid,
+      .insta-grid,
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .hero-visual {
+        min-height: 430px;
+      }
+
+      .shake-card {
+        width: 92%;
+      }
+
+      .shake-card img {
+        height: 390px;
+      }
+
+      .chip-one {
+        top: 30px;
+      }
+
+      .chip-two {
+        bottom: 28px;
+      }
+
+      .about-media,
+      .gallery-item.tall {
+        min-height: 360px;
+      }
+
+      .showcase-card,
+      .showcase-card.large,
+      .map,
+      .map iframe {
+        min-height: 360px;
+      }
+
+      .footer {
+        padding-bottom: 110px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="loader" aria-label="Loading Nawab Shake Point">
+    <div class="loader-mark"><span>NS</span></div>
+  </div>
+
+  <div class="site-shell">
+    <div class="noise"></div>
+
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="logo" href="#home" aria-label="Nawab Shake Point home">
+        <span class="logo-mark">N</span>
+        <span>Nawab Shake Point</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#bestsellers">Best Sellers</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#location">Location</a>
+      </div>
+      <a class="nav-cta" href="https://wa.me/919999999999?text=Hi%20Nawab%20Shake%20Point%2C%20I%20want%20to%20order" target="_blank" rel="noreferrer">Order Now</a>
+    </nav>
+
+    <header class="hero" id="home">
+      <div class="hero-grid">
+        <div class="hero-content reveal">
+          <span class="eyebrow">Premium Shake & Fast Food Cafe</span>
+          <h1>Every Sip Tells a <span class="gold-text">Royal Story</span></h1>
+          <p class="hero-copy">Premium Shakes, Delicious Fast Food & Unforgettable Flavours at Nawab Shake Point.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#menu">View Menu</a>
+            <a class="btn btn-ghost" href="https://wa.me/919999999999?text=Hi%20Nawab%20Shake%20Point%2C%20I%20want%20to%20order" target="_blank" rel="noreferrer">Order Now</a>
+          </div>
+          <div class="hero-stats">
+            <div class="badge">
+              <strong>4.9 ★ Rated</strong>
+              <span>Kanpur's favourite chill spot</span>
+            </div>
+            <div class="badge">
+              <strong>Popular Since 2020</strong>
+              <span>Royal shakes, street-style bites</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual reveal">
+          <div class="floating-chip chip-one">🥤 Thick & Creamy</div>
+          <div class="floating-chip chip-two">🍔 Fast Food Fresh</div>
+          <div class="orb orb-a"></div>
+          <div class="orb orb-b"></div>
+          <div class="shake-card">
+            <img src="https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=900&q=85" alt="Premium chocolate shake with cream" />
+            <div class="shake-card-caption">
+              <strong>Signature Nawab Special</strong>
+              <p>Layered chocolate, crunchy toppings, and a royal finish.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="about">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="section-kicker">About Us</span>
+              <h2>Why Kanpur Loves Nawab Shake Point</h2>
+            </div>
+            <p>Nawab Shake Point is built for cravings that deserve better: thicker shakes, hotter snacks, cleaner prep, and a cafe vibe made for friends, families, selfies, and repeat visits.</p>
+          </div>
+          <div class="about-grid">
+            <div class="about-media reveal" aria-label="Creamy cafe shake photography"></div>
+            <div class="about-copy">
+              <div class="feature-tile reveal">
+                <span class="icon">F</span>
+                <div>
+                  <h3>Fresh Ingredients</h3>
+                  <p>Every shake starts with quality milk, rich flavours, fresh toppings, and the kind of indulgent texture that makes the first sip memorable.</p>
+                </div>
+              </div>
+              <div class="feature-tile reveal">
+                <span class="icon">T</span>
+                <div>
+                  <h3>Thick Creamy Shakes</h3>
+                  <p>Our shakes are bold, chilled, and dessert-level satisfying, crafted for chocolate lovers, cookie fans, and every late-evening craving.</p>
+                </div>
+              </div>
+              <div class="feature-tile reveal">
+                <span class="icon">S</span>
+                <div>
+                  <h3>Fast Service</h3>
+                  <p>Quick orders, fresh batches, and a team that keeps the energy moving even during college rush and weekend hangouts.</p>
+                </div>
+              </div>
+              <div class="feature-tile reveal">
+                <span class="icon">H</span>
+                <div>
+                  <h3>Hygienic Preparation</h3>
+                  <p>Clean counters, careful handling, and consistent prep standards keep every bite and sip fresh, safe, and delicious.</p>
+                </div>
+              </div>
+              <div class="feature-tile reveal">
+                <span class="icon">C</span>
+                <div>
+                  <h3>Trendy Cafe Experience</h3>
+                  <p>A young, premium, Instagram-worthy space where shakes, burgers, fries, and good conversations all feel perfectly placed.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="menu">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="section-kicker">Featured Menu</span>
+              <h2>Royal Cravings, Premium Served</h2>
+            </div>
+            <p>Explore crowd-loved shakes and fast-food favourites designed for big flavour, beautiful photos, and repeat orders.</p>
+          </div>
+          <div class="menu-tabs reveal" aria-label="Menu filters">
+            <button class="tab-btn active" data-filter="all">All</button>
+            <button class="tab-btn" data-filter="shake">Premium Shakes</button>
+            <button class="tab-btn" data-filter="food">Fast Food</button>
+          </div>
+          <div class="menu-grid">
+            <article class="menu-card reveal" data-category="shake">
+              <img src="https://images.unsplash.com/photo-1541658016709-82535e94bc69?auto=format&fit=crop&w=700&q=80" alt="Chocolate shake" />
+              <div class="menu-card-body"><h3>Chocolate Shake</h3><span class="price">₹129</span><p class="card-copy">Rich cocoa, chilled milk, and a creamy chocolate crown.</p></div>
+            </article>
+            <article class="menu-card reveal" data-category="shake">
+              <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80" alt="Oreo shake" />
+              <div class="menu-card-body"><h3>Oreo Shake</h3><span class="price">₹149</span><p class="card-copy">Cookie crunch blended into a thick cafe-style shake.</p></div>
+            </article>
+            <article class="menu-card reveal" data-category="shake">
+              <img src="https://images.unsplash.com/photo-1553787499-6f9133860278?auto=format&fit=crop&w=700&q=80" alt="KitKat shake" />
+              <div class="menu-card-body"><h3>KitKat Shake</h3><span class="price">₹159</span><p class="card-copy">Chocolate wafer notes with a smooth, royal finish.</p></div>
+            </article>
+            <article class="menu-card reveal" data-category="shake">
+              <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=700&q=80" alt="Brownie shake" />
+              <div class="menu-card-body"><h3>Brownie Shake</h3><span class="price">₹179</span><p class="card-copy">Fudgy brownie richness blended into dessert-in-a-glass.</p></div>
+            </article>
+            <article class="menu-card reveal" data-category="shake">
+              <img src="https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=700&q=80" alt="Butterscotch shake" />
+              <div class="menu-card-body"><h3>Butterscotch Shake</h3><span class="price">₹139</span><p class="card-copy">Golden caramel crunch with buttery, chilled sweetness.</p></div>
+            </article>
+            <article class="menu-card reveal" data-category="food">
+              <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80" alt="Burger" />
+              <div class="menu-card-body"><h3>Burger</h3><span class="price">₹99</span><p class="card-copy">Juicy, saucy, loaded, and made for instant cravings.</p></div>
+            </article>
+            <article class="menu-card reveal" data-category="food">
+              <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80" alt="Pizza" />
+              <div class="menu-card-body"><h3>Pizza</h3><span class="price">₹199</span><p class="card-copy">Cheesy slices with a crisp base and bold toppings.</p></div>
+            </article>
+            <article class="menu-card reveal" data-category="food">
+              <img src="https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=700&q=80" alt="French fries" />
+              <div class="menu-card-body"><h3>French Fries</h3><span class="price">₹89</span><p class="card-copy">Golden, crunchy, salted, and perfect with shakes.</p></div>
+            </article>
+            <article class="menu-card reveal" data-category="food">
+              <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=80" alt="Sandwich" />
+              <div class="menu-card-body"><h3>Sandwich</h3><span class="price">₹119</span><p class="card-copy">Fresh, toasted, creamy, and layered with flavour.</p></div>
+            </article>
+            <article class="menu-card reveal" data-category="food">
+              <img src="https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=700&q=80" alt="Momos" />
+              <div class="menu-card-body"><h3>Momos</h3><span class="price">₹109</span><p class="card-copy">Steamy bites with spicy dip and street-food soul.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="bestsellers">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="section-kicker">Best Sellers</span>
+              <h2>The Orders Everyone Talks About</h2>
+            </div>
+            <p>Big presentation, bigger flavour, and the signature glow that makes every table look like a celebration.</p>
+          </div>
+          <div class="showcase-grid">
+            <article class="showcase-card large reveal" style="background-image:url('https://images.unsplash.com/photo-1568901839119-631418a3910d?auto=format&fit=crop&w=1000&q=85')">
+              <div class="showcase-content"><span class="pill">Bestseller</span><h3>Chocolate Blast Shake</h3><p class="card-copy">A powerful chocolate overload with cream, crunch, and a rich cocoa finish.</p></div>
+            </article>
+            <article class="showcase-card reveal" style="background-image:url('https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=900&q=85')">
+              <div class="showcase-content"><span class="pill">Most Loved</span><h3>Oreo Madness Shake</h3><p class="card-copy">Cookie-heavy, creamy, chilled, and impossible to share.</p></div>
+            </article>
+            <article class="showcase-card reveal" style="background-image:url('https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=900&q=85')">
+              <div class="showcase-content"><span class="pill">Signature</span><h3>Nawab Special</h3><p class="card-copy">The premium house shake with royal toppings and full cafe drama.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="section-kicker">Gallery</span>
+              <h2>Made for Taste, Styled for Instagram</h2>
+            </div>
+            <p>Shake photos, fast-food cravings, cafe ambience, and customer moments wrapped in one scroll-worthy gallery.</p>
+          </div>
+          <div class="gallery-grid">
+            <div class="gallery-item tall reveal"><img src="https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=850&q=85" alt="Shake photo" /><span class="gallery-label">Shake Photos</span></div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=850&q=85" alt="Food photo" /><span class="gallery-label">Food Photos</span></div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=850&q=85" alt="Cafe ambience" /><span class="gallery-label">Cafe Ambience</span></div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=850&q=85" alt="Customer moments" /><span class="gallery-label">Customer Moments</span></div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=850&q=85" alt="Pizza close up" /><span class="gallery-label">Hot Bites</span></div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=850&q=85" alt="Dessert drink" /><span class="gallery-label">Sweet Rush</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="reviews" id="reviews">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="section-kicker">Customer Reviews</span>
+              <h2>Kanpur's Craving Approved</h2>
+            </div>
+            <p>Premium taste, friendly service, and hangout energy that brings people back after the first visit.</p>
+          </div>
+        </div>
+        <div class="review-track" aria-label="Auto sliding testimonials">
+          <article class="review-card"><div class="stars">★★★★★</div><p>"Best shake spot in Kanpur!"</p><span>Riya S., College Student</span></article>
+          <article class="review-card"><div class="stars">★★★★★</div><p>"Rich taste and amazing quality."</p><span>Aman K., Young Professional</span></article>
+          <article class="review-card"><div class="stars">★★★★★</div><p>"Perfect place to chill with friends."</p><span>Simran P., Food Lover</span></article>
+          <article class="review-card"><div class="stars">★★★★★</div><p>"The Oreo shake is seriously addictive."</p><span>Yash M., Regular Guest</span></article>
+          <article class="review-card"><div class="stars">★★★★★</div><p>"Best shake spot in Kanpur!"</p><span>Riya S., College Student</span></article>
+          <article class="review-card"><div class="stars">★★★★★</div><p>"Rich taste and amazing quality."</p><span>Aman K., Young Professional</span></article>
+          <article class="review-card"><div class="stars">★★★★★</div><p>"Perfect place to chill with friends."</p><span>Simran P., Food Lover</span></article>
+          <article class="review-card"><div class="stars">★★★★★</div><p>"The Oreo shake is seriously addictive."</p><span>Yash M., Regular Guest</span></article>
+        </div>
+      </section>
+
+      <section id="instagram">
+        <div class="container">
+          <div class="insta-panel">
+            <div class="social-proof reveal">
+              <div>
+                <span class="section-kicker">Instagram</span>
+                <h2>Follow <span class="gold-text">@nawab_shake_point</span></h2>
+                <p>Daily cravings, new launches, customer reels, and the kind of shake shots that make your feed hungry.</p>
+              </div>
+              <div class="proof-row">
+                <div><strong>12K+</strong><span>Foodies</span></div>
+                <div><strong>4.9</strong><span>Rating</span></div>
+                <div><strong>250+</strong><span>Reels</span></div>
+              </div>
+              <a class="btn btn-primary" href="https://www.instagram.com/nawab_shake_point/" target="_blank" rel="noreferrer">Open Instagram</a>
+            </div>
+            <div class="insta-grid">
+              <div class="insta-post reveal"><img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=85" alt="Instagram shake post" /></div>
+              <div class="insta-post reveal"><img src="https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=700&q=85" alt="Instagram fries post" /></div>
+              <div class="insta-post reveal"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=700&q=85" alt="Instagram cafe post" /></div>
+              <div class="insta-post reveal"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=85" alt="Instagram burger post" /></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="location">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="section-kicker">Location</span>
+              <h2>Visit the Royal Shake Stop</h2>
+            </div>
+            <p>Drop in for thick shakes, hot bites, and a premium cafe experience in Kanpur, Uttar Pradesh.</p>
+          </div>
+          <div class="location-grid">
+            <div class="location-card reveal">
+              <span class="eyebrow">Open for Cravings</span>
+              <h3>Nawab Shake Point</h3>
+              <p class="card-copy">Kanpur, Uttar Pradesh</p>
+              <div class="action-stack">
+                <a class="btn btn-primary" href="tel:+919999999999">Call Now</a>
+                <a class="btn btn-ghost" href="https://wa.me/919999999999?text=Hi%20Nawab%20Shake%20Point" target="_blank" rel="noreferrer">WhatsApp</a>
+                <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Nawab%20Shake%20Point%20Kanpur%20Uttar%20Pradesh" target="_blank" rel="noreferrer">Get Directions</a>
+              </div>
+            </div>
+            <div class="map reveal">
+              <iframe title="Nawab Shake Point Kanpur map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Nawab%20Shake%20Point%20Kanpur%20Uttar%20Pradesh&output=embed"></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>
+          <a class="logo" href="#home"><span class="logo-mark">N</span><span>Nawab Shake Point</span></a>
+          <p>Serving Happiness One Shake At A Time</p>
+        </div>
+        <div class="socials">
+          <a href="https://www.instagram.com/nawab_shake_point/" target="_blank" rel="noreferrer">Instagram</a>
+          <a href="https://wa.me/919999999999" target="_blank" rel="noreferrer">WhatsApp</a>
+          <a href="tel:+919999999999">Call</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="floating-actions" aria-label="Quick actions">
+      <a class="float-btn whatsapp" href="https://wa.me/919999999999?text=Hi%20Nawab%20Shake%20Point" target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp">W</a>
+      <a class="float-btn call" href="tel:+919999999999" aria-label="Call Nawab Shake Point">☎</a>
+    </div>
+  </div>
+
+  <script>
+    const body = document.body;
+    window.addEventListener("load", () => {
+      setTimeout(() => body.classList.add("loaded"), 450);
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16 });
+
+    document.querySelectorAll(".reveal").forEach((el, index) => {
+      el.style.transitionDelay = `${Math.min(index % 5, 4) * 80}ms`;
+      revealObserver.observe(el);
+    });
+
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const menuCards = document.querySelectorAll(".menu-card");
+
+    tabButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+        tabButtons.forEach((tab) => tab.classList.remove("active"));
+        button.classList.add("active");
+
+        menuCards.forEach((card) => {
+          const show = filter === "all" || card.dataset.category === filter;
+          card.style.display = show ? "block" : "none";
+          if (show) {
+            card.animate([
+              { opacity: 0, transform: "translateY(18px) scale(0.98)" },
+              { opacity: 1, transform: "translateY(0) scale(1)" }
+            ], { duration: 320, easing: "ease-out" });
+          }
+        });
+      });
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", (event) => {
+        const target = document.querySelector(anchor.getAttribute("href"));
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  </script>
+</body>
+</html>
